@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0 – 2026-12-21
+
+### Neu
+- Webformular zum Datenaufnahmebogen „IT-Landschaft zur Firma“ mit allen Abschnitten der Word-Vorlage
+  (Allgemeine Angaben, Anwendungssoftware, Zugangs-/Zugriffs-, Trennungs-, Eingangs-, Verfügbarkeits- und
+  Organisationskontrolle) sowie Sonstige Anmerkungen.
+- Verwaltung mit Anmeldung: Bögen je Firma, Status, Fortschritt, Benutzerverwaltung.
+- Ausfüll-Link je Bogen für die Firma, ohne Konto; deaktivierbar und erneuerbar.
+- Automatische und manuelle Zwischenspeicherung mit Entwurf im Browser und Konflikterkennung.
+- PDF-Export, im Worker erzeugt.
+- E-Mail-Versand mit PDF-Anhang über Cloudflare Email Service, „Abschließen & senden“ für die Firma.
+
+### Infrastruktur
+- Eigener Worker `it-landschaft` mit Route `fk-d.app/it-landschaft*` und D1-Datenbank `it-landschaft`.

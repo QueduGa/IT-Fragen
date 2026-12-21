@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "it-landschaft",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "fk-d.app/it-landschaft*", "zone_name": "fk-d.app" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "it-landschaft",
+      // Nach "npx wrangler d1 create it-landschaft" die ausgegebene ID hier eintragen
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  // E-Mail-Versand über Cloudflare Email Service (siehe README)
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // Absender: Adresse einer bei Cloudflare Email Service eingerichteten Domain
+    "MAIL_FROM": "it-landschaft@fk-d.app",
+    "MAIL_FROM_NAME": "FK-Datenschutz",
+    // Empfänger, wenn eine Firma ihren Bogen abschließt (mehrere mit Komma)
+    "MAIL_TO": ""
+  },
+  "observability": { "enabled": true }
+}
