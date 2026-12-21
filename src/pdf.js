@@ -1,6 +1,6 @@
 // Kleiner PDF-Erzeuger ohne Abhängigkeiten: A4, Helvetica (Standardschrift, WinAnsi),
 // Tabellen mit Zeilenumbruch und automatischem Seitenwechsel.
-import { SECTIONS, HEAD_FIELDS, CHECK, NOTICE, FOOTER, formatDate } from "./fields.js";
+import { SECTIONS, HEAD_FIELDS, NOTICE, FOOTER, formatDate } from "./fields.js";
 
 // Zeichenbreiten (1/1000 em) für Zeichen 32–255 in Windows-1252
 const W_REG = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,556,222,556,333,1000,556,556,333,1000,667,333,1000,556,611,556,556,222,222,333,333,350,556,1000,333,1000,500,333,944,556,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500];
@@ -88,41 +88,33 @@ export function buildPdf(data, { title = "IT-Landschaft zur Firma" } = {}) {
 
   const SIZE = 9, LH = 11.5, PAD = 4;
 
-  function table(head, colW, rows, colorCol) {
+  function table(head, colW, rows) {
     const xs = colW.reduce((a, w) => [...a, a[a.length - 1] + w], [M]);
     const drawHead = (cont) => {
-      const h = LH + 2 * PAD;
+      const cells = head.map((t, i) => wrap(i === 0 && cont ? t + " (Forts.)" : t, colW[i] - 2 * PAD, SIZE, true));
+      const h = Math.max(...cells.map((c) => c.length)) * LH + 2 * PAD;
       rect(M, y - h, CW, h, "0.04 0.05 0.05");
-      head.forEach((t, i) => text(xs[i] + PAD, y - PAD - SIZE + 1, enc(i === 0 && cont ? t + " (Forts.)" : t), SIZE, true, "1 1 1"));
+      cells.forEach((lines, i) => lines.forEach((ln, k) => text(xs[i] + PAD, y - PAD - SIZE + 1 - k * LH, ln, SIZE, true, "1 1 1")));
       y -= h;
     };
     if (y - (LH + 2 * PAD) * 2 < BOTTOM) newPage();
     drawHead(false);
     for (const row of rows) {
-      const cells = row.map((c, i) => wrap(c, colW[i] - 2 * PAD, SIZE, i === colorCol && !!c));
+      const cells = row.map((c, i) => wrap(c, colW[i] - 2 * PAD, SIZE, false));
       const h = Math.max(...cells.map((c) => c.length)) * LH + 2 * PAD;
       if (y - h < BOTTOM) { newPage(); drawHead(true); }
       strokeRect(M, y - h, CW, h);
       for (let i = 1; i < xs.length - 1; i++) vline(xs[i], y, y - h);
-      cells.forEach((lines, i) => {
-        const v = row[i];
-        const rgb = i === colorCol ? (v === "Nein" ? "0.91 0.15 0.1" : v === "Ja" ? "0.11 0.48 0.24" : "0 0 0") : "0 0 0";
-        lines.forEach((ln, k) => text(xs[i] + PAD, y - PAD - SIZE + 1 - k * LH, ln, SIZE, i === colorCol && !!v, rgb));
-      });
+      cells.forEach((lines, i) => lines.forEach((ln, k) => text(xs[i] + PAD, y - PAD - SIZE + 1 - k * LH, ln, SIZE)));
       y -= h;
     }
     y -= 10;
   }
 
   for (const s of SECTIONS) {
-    if (s.kind === CHECK) {
-      table([s.title, "Status", "Bemerkung"], [CW * 0.5, CW * 0.14, CW * 0.36],
-        s.fields.map(([id, l]) => [l, data[id] || "", data[id + "_n"] || ""]), 1);
-    } else {
-      table([s.title, "Angabe"], [CW * 0.42, CW * 0.58], s.fields.map(([id, l]) => [l, data[id] || ""]), -1);
-    }
+    table([s.title, "Angabe"], [CW * 0.42, CW * 0.58], s.fields.map(([id, l]) => [l, data[id] || ""]));
   }
-  if (data.anm) table(["Sonstige Anmerkungen"], [CW], [[data.anm]], -1);
+  if (data.anm) table(["Sonstige Anmerkungen"], [CW], [[data.anm]]);
 
   const notice = wrap(NOTICE, CW, 9.5, true);
   if (y - notice.length * 13 < BOTTOM) newPage();

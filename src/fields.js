@@ -3,9 +3,6 @@
 // Feld-IDs nie umbenennen: gespeicherte Bögen verweisen darauf.
 
 export const TEXT = "text";
-export const CHECK = "check";
-
-export const STATUS_OPTIONS = ["Ja", "Nein", "Teilweise", "Unbekannt"];
 
 export const HEAD_FIELDS = [
   ["firma", "Firma"],
@@ -56,7 +53,7 @@ export const SECTIONS = [
   },
   {
     title: "Zugangs-/Zugriffskontrolle",
-    kind: CHECK,
+    kind: TEXT,
     fields: [
       ["z_crypt", "Verschlüsselung von Datenträgern / Notebooks / mobilen Geräten"],
       ["z_mailcrypt", "Verschlüsselung von E-Mails (mehr als TLS)"],
@@ -67,7 +64,7 @@ export const SECTIONS = [
   },
   {
     title: "Trennungskontrolle",
-    kind: CHECK,
+    kind: TEXT,
     fields: [
       ["t_test", "Trennung von Produktiv- und Testumgebung"],
       ["t_phys", "Physikalische Trennung (System, Datenbank, -träger)"],
@@ -76,7 +73,7 @@ export const SECTIONS = [
   },
   {
     title: "Eingangskontrolle",
-    kind: CHECK,
+    kind: TEXT,
     fields: [
       ["e_log", "Technische Protokollierung aller Eingaben"],
       ["e_prog", "Übersicht aller Programme, in/mit denen personenbezogene Daten verarbeitet werden"],
@@ -84,7 +81,7 @@ export const SECTIONS = [
   },
   {
     title: "Verfügbarkeitskontrolle",
-    kind: CHECK,
+    kind: TEXT,
     fields: [
       ["v_usv", "Unterbrechungsfreie Stromversorgung"],
       ["v_konzept", "Backup-/Recovery-Konzept ausformuliert"],
@@ -98,7 +95,7 @@ export const SECTIONS = [
   },
   {
     title: "Organisationskontrolle (IT-Störungsmanagement)",
-    kind: CHECK,
+    kind: TEXT,
     fields: [
       ["o_ids", "Angriffserkennungssystem (IDS)"],
       ["o_prozess", "Dokumentierter Prozess zur Erkennung / Meldung / Vorgehensweise bei Sicherheitsvorfällen / Datenpannen"],
@@ -117,12 +114,7 @@ export const ALLOWED_KEYS = (() => {
   const m = new Map();
   for (const [id] of HEAD_FIELDS) m.set(id, 200);
   for (const s of SECTIONS) {
-    for (const [id] of s.fields) {
-      if (s.kind === CHECK) {
-        m.set(id, 20);
-        m.set(id + "_n", 500);
-      } else m.set(id, 500);
-    }
+    for (const [id] of s.fields) m.set(id, 2000);
   }
   m.set("anm", 5000);
   return m;
@@ -139,7 +131,6 @@ export function cleanData(input) {
     if (typeof v !== "string") continue;
     const s = v.slice(0, max);
     if (!s.trim()) continue;
-    if (max === 20 && !STATUS_OPTIONS.includes(s)) continue;
     out[key] = s;
   }
   return out;
@@ -162,10 +153,7 @@ export function plainText(data) {
   for (const [id, label] of HEAD_FIELDS) L.push(`${label}: ${(id === "datum" ? formatDate(data[id]) : data[id]) || "–"}`);
   for (const s of SECTIONS) {
     L.push("", `== ${s.title} ==`);
-    for (const [id, label] of s.fields) {
-      const note = s.kind === CHECK && data[id + "_n"] ? ` (${data[id + "_n"]})` : "";
-      L.push(`${label}: ${data[id] || "–"}${note}`);
-    }
+    for (const [id, label] of s.fields) L.push(`${label}: ${data[id] || "–"}`);
   }
   if (data.anm) L.push("", "== Sonstige Anmerkungen ==", data.anm);
   L.push("", NOTICE);

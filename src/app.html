@@ -61,14 +61,12 @@ section.sec{background:var(--panel);border-radius:10px;margin-bottom:18px;overfl
 section.sec>h2{font-size:21px;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 section.sec>h2 small{font-size:13px;font-weight:500;color:var(--mute)}
 section.sec .grid{padding:18px}
-.item{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,190px) minmax(0,1.4fr);gap:8px 14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.item>label{color:inherit;font-weight:500;font-size:16px;margin:0}
-.item select.ja{border-color:var(--ok)}.item select.nein{border-color:var(--red)}
-@media(max-width:720px){.item{grid-template-columns:minmax(0,1fr) minmax(0,150px)}.item .note{grid-column:1/-1}}
+textarea.auto{min-height:44px;resize:none;overflow:hidden;line-height:1.4}
+.fld{display:flex;flex-direction:column}
+section.sec .grid{align-items:start}
 .notice{font-weight:600;margin:24px 0 8px}
 footer.f{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-.locked .sec input,.locked .sec select,.locked .sec textarea{pointer-events:none;opacity:.8}
+.locked .sec textarea{pointer-events:none;opacity:.8}
 .adminbox{margin-bottom:18px;display:grid;gap:14px}
 .link{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere;background:var(--field);padding:8px 10px;border-radius:6px;border:1px solid var(--line)}
 dialog{border:0;border-radius:10px;padding:0;background:var(--panel);color:var(--ink);width:min(560px,94vw)}
@@ -245,22 +243,23 @@ function ask(t, p) {
 }
 
 /* ================= Bogen-Formular ================= */
-const CHECK = "check";
-const ALL = [...FORM.head.map((h) => h[0]), ...FORM.sections.flatMap((s) => s.fields.flatMap(([id]) => (s.kind === CHECK ? [id, id + "_n"] : [id]))), "anm"];
+const ALL = [...FORM.head.map((h) => h[0]), ...FORM.sections.flatMap((s) => s.fields.map(([id]) => id)), "anm"];
 const MAIN = FORM.sections.flatMap((s) => s.fields.map((f) => f[0]));
 
 $("headFields").innerHTML = FORM.head.map(([id, l]) => `<div><label for="${id}">${esc(l)}</label><input id="${id}" ${id === "datum" ? 'type="date"' : 'maxlength="200"'}></div>`).join("");
 $("form").innerHTML = FORM.sections.map((s, si) => `<section class="sec"><h2>${esc(s.title)}<small id="cnt${si}"></small></h2>` +
-  (s.kind !== CHECK
-    ? `<div class="grid">${s.fields.map(([id, l]) => `<div><label for="${id}">${esc(l)}</label><input id="${id}" maxlength="500"></div>`).join("")}</div>`
-    : `<div>${s.fields.map(([id, l]) => `<div class="item"><label for="${id}">${esc(l)}</label><select id="${id}"><option value="">— bitte wählen —</option>${FORM.options.map((o) => `<option>${esc(o)}</option>`).join("")}</select><input class="note" id="${id}_n" maxlength="500" placeholder="Bemerkung (optional)" aria-label="Bemerkung"></div>`).join("")}</div>`) +
+  `<div class="grid">${s.fields.map(([id, l]) => `<div class="fld"><label for="${id}">${esc(l)}</label><textarea id="${id}" class="auto" rows="1" maxlength="2000"></textarea></div>`).join("")}</div>` +
   `</section>`).join("");
+// Freitextfelder wachsen mit dem Inhalt
+const grow = (e) => { e.style.height = "auto"; e.style.height = e.scrollHeight + 2 + "px"; };
+const growAll = () => document.querySelectorAll("textarea.auto").forEach(grow);
+addEventListener("resize", growAll);
 $("notice").textContent = FORM.notice;
 $("footer").textContent = FORM.footer;
 
 const B = { mode: null, key: null, bogen: null, base: null, dirty: false, saving: false, timer: null };
 const collect = () => Object.fromEntries(ALL.map((i) => [i, $(i).value]));
-const apply = (d) => { ALL.forEach((i) => ($(i).value = d?.[i] ?? "")); paint(); };
+const apply = (d) => { ALL.forEach((i) => ($(i).value = d?.[i] ?? "")); paint(); requestAnimationFrame(growAll); };
 const bStatus = (t) => ($("bStatus").textContent = t);
 const draftKey = () => "itl-draft-" + B.key;
 
@@ -269,7 +268,6 @@ function paint() {
   FORM.sections.forEach((s, si) => {
     const n = s.fields.filter(([id]) => $(id).value.trim()).length; done += n;
     $("cnt" + si).textContent = `${n}/${s.fields.length}`;
-    if (s.kind === CHECK) s.fields.forEach(([id]) => { const e = $(id); e.className = e.value === "Ja" ? "ja" : e.value === "Nein" ? "nein" : ""; });
   });
   const p = Math.round((done / MAIN.length) * 100);
   $("bFill").style.width = p + "%"; $("bPct").textContent = p + " %";
@@ -357,6 +355,7 @@ async function save(manual) {
 
 document.addEventListener("input", (e) => {
   if (!ALL.includes(e.target.id) || $("vBogen").hidden) return;
+  if (e.target.classList.contains("auto")) grow(e.target);
   B.dirty = true; paint(); bStatus("Ungespeicherte Änderungen…");
   try { localStorage.setItem(draftKey(), JSON.stringify({ base: B.base, data: collect() })); } catch {}
   scheduleSave();

@@ -12,7 +12,8 @@ Cloudflare Worker mit D1-Datenbank. Erreichbar unter **https://fk-d.app/it-lands
 - **Zwischenstand**: wird 2,5 Sekunden nach jeder Eingabe automatisch auf dem Server gespeichert, zusätzlich per
   Button. Klappt das Speichern nicht (z. B. offline), bleibt ein Entwurf im Browser und wird beim nächsten Öffnen
   wiederhergestellt. Gleichzeitiges Bearbeiten an zwei Stellen wird erkannt statt still überschrieben.
-- **PDF-Export**: Der Worker erzeugt das PDF selbst (A4, Tabellen je Abschnitt, „Ja“ grün, „Nein“ rot,
+- **Freitext**: Jede Frage wird als Freitext beantwortet (bis 2.000 Zeichen, mehrzeilig, das Feld wächst mit).
+- **PDF-Export**: Der Worker erzeugt das PDF selbst (A4, Tabelle je Abschnitt mit Frage und Angabe,
   Hinweis und Fußzeile wie im Original), ohne externe Bibliotheken.
 - **E-Mail-Versand mit PDF-Anhang** über Cloudflare Email Service:
   - In der Verwaltung an beliebige Empfänger (bis 5), mit eigenem Betreff und Text. Antworten gehen an die

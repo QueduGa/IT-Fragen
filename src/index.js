@@ -51,7 +51,6 @@ function contentSecurityPolicy(nonce) {
 const FIELDS_JSON = JSON.stringify({
   head: F.HEAD_FIELDS,
   sections: F.SECTIONS,
-  options: F.STATUS_OPTIONS,
   notice: F.NOTICE,
   footer: F.FOOTER,
 }).replace(/</g, "\\u003c");

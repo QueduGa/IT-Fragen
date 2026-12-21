@@ -5,7 +5,7 @@
 ### Neu
 - Webformular zum Datenaufnahmebogen „IT-Landschaft zur Firma“ mit allen Abschnitten der Word-Vorlage
   (Allgemeine Angaben, Anwendungssoftware, Zugangs-/Zugriffs-, Trennungs-, Eingangs-, Verfügbarkeits- und
-  Organisationskontrolle) sowie Sonstige Anmerkungen.
+  Organisationskontrolle) sowie Sonstige Anmerkungen. Alle Antworten sind Freitextfelder, die mit dem Inhalt mitwachsen.
 - Verwaltung mit Anmeldung: Bögen je Firma, Status, Fortschritt, Benutzerverwaltung.
 - Ausfüll-Link je Bogen für die Firma, ohne Konto; deaktivierbar und erneuerbar.
 - Automatische und manuelle Zwischenspeicherung mit Entwurf im Browser und Konflikterkennung.
