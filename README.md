@@ -32,8 +32,8 @@ Cloudflare Worker mit D1-Datenbank. Erreichbar unter **https://fk-d.app/it-lands
 
 ## Einrichtung
 
-1. **D1-Datenbank anlegen**: `npx wrangler d1 create it-landschaft` und die ausgegebene `database_id` in
-   `wrangler.jsonc` eintragen. Die Tabellen erstellt der Worker beim ersten Aufruf selbst.
+1. **D1-Datenbank**: `it-landschaft` (ID in `wrangler.jsonc`, Region Westeuropa) ist bereits angelegt.
+   Die Tabellen erstellt der Worker beim ersten Aufruf selbst.
 2. **E-Mail-Versand** (Cloudflare Email Service, für beliebige Empfänger ist Workers Paid nötig):
    - Cloudflare-Dashboard → *Email* → *Email Service* → Domain `fk-d.app` für den Versand einrichten
      (DNS-Einträge werden vorgeschlagen).

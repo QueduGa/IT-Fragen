@@ -13,4 +13,4 @@
 - E-Mail-Versand mit PDF-Anhang über Cloudflare Email Service, „Abschließen & senden“ für die Firma.
 
 ### Infrastruktur
-- Eigener Worker `it-landschaft` mit Route `fk-d.app/it-landschaft*` und D1-Datenbank `it-landschaft`.
+- Eigener Worker `it-landschaft` mit Route `fk-d.app/it-landschaft*` und D1-Datenbank `it-landschaft` (ID `36b05a70-5f02-4527-bec5-28255fff4a1d`, Region Westeuropa, angelegt am 21.12.2026).

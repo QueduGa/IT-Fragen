@@ -11,8 +11,7 @@
     {
       "binding": "DB",
       "database_name": "it-landschaft",
-      // Nach "npx wrangler d1 create it-landschaft" die ausgegebene ID hier eintragen
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "36b05a70-5f02-4527-bec5-28255fff4a1d"
     }
   ],
   // E-Mail-Versand über Cloudflare Email Service (siehe README)
