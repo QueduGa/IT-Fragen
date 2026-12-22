@@ -21,7 +21,7 @@
     "MAIL_FROM": "it-fragen@fk-d.app",
     "MAIL_FROM_NAME": "FK-Datenschutz",
     // Empfänger, wenn eine Firma ihren Bogen abschließt (mehrere mit Komma)
-    "MAIL_TO": ""
+    "MAIL_TO": "anfrage@fk-datenschutz.de"
   },
   "observability": { "enabled": true }
 }
