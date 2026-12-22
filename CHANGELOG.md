@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 – 2026-12-22
+
+PR: @@PR@@
+
+### Geändert
+- Empfänger der Benachrichtigung bei abgeschlossenen Bögen (`MAIL_TO`) ist jetzt `anfrage@fk-datenschutz.de`.
+
+### Infrastruktur
+- Worker `it-fragen` im Cloudflare-Konto mit `fk-d.app` über die Git-Anbindung eingerichtet und unter
+  `fk-d.app/it-fragen` deployt.
+
 ## 1.0.0 – 2026-12-21
 
 ### Neu
