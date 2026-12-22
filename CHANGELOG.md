@@ -2,7 +2,7 @@
 
 ## 1.0.1 – 2026-12-22
 
-PR: @@PR@@
+PR: https://github.com/QueduGa/IT-Fragen/pull/1
 
 ### Geändert
 - Empfänger der Benachrichtigung bei abgeschlossenen Bögen (`MAIL_TO`) ist jetzt `anfrage@fk-datenschutz.de`.
