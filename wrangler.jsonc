@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "it-landschaft",
+  "name": "it-fragen",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "routes": [
-    { "pattern": "fk-d.app/it-landschaft*", "zone_name": "fk-d.app" }
+    { "pattern": "fk-d.app/it-fragen*", "zone_name": "fk-d.app" }
   ],
   "d1_databases": [
     {
@@ -18,7 +18,7 @@
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     // Absender: Adresse einer bei Cloudflare Email Service eingerichteten Domain
-    "MAIL_FROM": "it-landschaft@fk-d.app",
+    "MAIL_FROM": "it-fragen@fk-d.app",
     "MAIL_FROM_NAME": "FK-Datenschutz",
     // Empfänger, wenn eine Firma ihren Bogen abschließt (mehrere mit Komma)
     "MAIL_TO": ""

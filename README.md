@@ -1,13 +1,13 @@
-# IT-Landschaft – Datenaufnahmebogen
+# IT-Fragen – Datenaufnahmebogen
 
-Webformular für den Datenaufnahmebogen „IT-Landschaft zur Firma“ (FK-Datenschutz) als eigener
-Cloudflare Worker mit D1-Datenbank. Erreichbar unter **https://fk-d.app/it-landschaft**.
+Webformular für den Datenaufnahmebogen „IT-Fragen zur Firma“ (FK-Datenschutz) als eigener
+Cloudflare Worker mit D1-Datenbank. Erreichbar unter **https://fk-d.app/it-fragen**.
 
 ## Funktionen
 
 - **Verwaltung** (mit Anmeldung): Bögen je Firma anlegen, Übersicht mit Status und Fortschritt, Suche,
   Bögen selbst ausfüllen oder ergänzen, löschen. Benutzer anlegen und deaktivieren, eigenes Passwort ändern.
-- **Ausfüll-Link für die Firma**: Jeder Bogen hat einen geheimen Link (`/it-landschaft/b/<token>`), über den der
+- **Ausfüll-Link für die Firma**: Jeder Bogen hat einen geheimen Link (`/it-fragen/b/<token>`), über den der
   IT-Verantwortliche der Firma den Bogen ohne Konto ausfüllt. Der Link lässt sich deaktivieren oder neu erzeugen.
 - **Zwischenstand**: wird 2,5 Sekunden nach jeder Eingabe automatisch auf dem Server gespeichert, zusätzlich per
   Button. Klappt das Speichern nicht (z. B. offline), bleibt ein Entwurf im Browser und wird beim nächsten Öffnen
@@ -43,25 +43,25 @@ Cloudflare Worker mit D1-Datenbank. Erreichbar unter **https://fk-d.app/it-lands
    - Ohne Einrichtung funktioniert alles andere; der Versand meldet dann „nicht eingerichtet“.
 3. **Deployment über die Cloudflare-Git-Anbindung**, einmalig:
    - *Workers & Pages* → *Create* → *Import a repository* → dieses Repository
-   - Projektname `it-landschaft`, Deploy-Befehl `npx wrangler deploy`, Build-Befehl leer
+   - Projektname `it-fragen`, Deploy-Befehl `npx wrangler deploy`, Build-Befehl leer
    - Danach deployt jeder Merge auf `main` automatisch.
-4. Die Route `fk-d.app/it-landschaft*` steht in `wrangler.jsonc`. Sie läuft neben `fk-d.app/zeiterfassung*`
+4. Die Route `fk-d.app/it-fragen*` steht in `wrangler.jsonc`. Sie läuft neben `fk-d.app/zeiterfassung*`
    in derselben Zone, die Worker beeinflussen sich nicht.
-5. **https://fk-d.app/it-landschaft** öffnen und beim ersten Aufruf das Administrator-Konto anlegen.
+5. **https://fk-d.app/it-fragen** öffnen und beim ersten Aufruf das Administrator-Konto anlegen.
 
 ## Lokale Entwicklung
 
 ```bash
 npm install
 npx wrangler dev
-# → http://localhost:8787/it-landschaft/
+# → http://localhost:8787/it-fragen/
 ```
 
 Lokal wird der E-Mail-Versand simuliert: Text und PDF-Anhang landen unter `.wrangler/tmp/email/`.
 
 ## Aufbau
 
-- `src/index.js`: Worker mit Routing, Auth, REST-API unter `/it-landschaft/api/*`, E-Mail-Versand
+- `src/index.js`: Worker mit Routing, Auth, REST-API unter `/it-fragen/api/*`, E-Mail-Versand
 - `src/fields.js`: Aufbau des Bogens (Abschnitte, Felder, Hinweistext), gemeinsam für Oberfläche, PDF und E-Mail
 - `src/pdf.js`: PDF-Erzeugung ohne Abhängigkeiten
 - `src/schema.js`: Datenbankschema und Migrationen

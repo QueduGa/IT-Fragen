@@ -3,7 +3,7 @@
 ## 1.0.0 – 2026-12-21
 
 ### Neu
-- Webformular zum Datenaufnahmebogen „IT-Landschaft zur Firma“ mit allen Abschnitten der Word-Vorlage
+- Webformular zum Datenaufnahmebogen „IT-Fragen zur Firma“ (Vorlage: Datenaufnahmebogen IT-Landschaft) mit allen Abschnitten der Word-Vorlage
   (Allgemeine Angaben, Anwendungssoftware, Zugangs-/Zugriffs-, Trennungs-, Eingangs-, Verfügbarkeits- und
   Organisationskontrolle) sowie Sonstige Anmerkungen. Alle Antworten sind Freitextfelder, die mit dem Inhalt mitwachsen.
 - Verwaltung mit Anmeldung: Bögen je Firma, Status, Fortschritt, Benutzerverwaltung.
@@ -13,4 +13,4 @@
 - E-Mail-Versand mit PDF-Anhang über Cloudflare Email Service, „Abschließen & senden“ für die Firma.
 
 ### Infrastruktur
-- Eigener Worker `it-landschaft` mit Route `fk-d.app/it-landschaft*` und D1-Datenbank `it-landschaft` (ID `36b05a70-5f02-4527-bec5-28255fff4a1d`, Region Westeuropa, angelegt am 21.12.2026).
+- Eigener Worker `it-fragen` mit Route `fk-d.app/it-fragen*` und D1-Datenbank `it-landschaft` (ID `36b05a70-5f02-4527-bec5-28255fff4a1d`, Region Westeuropa, angelegt am 21.12.2026; der Name der Datenbank lässt sich nicht ändern und wurde beibehalten).

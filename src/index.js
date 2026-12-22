@@ -3,8 +3,8 @@ import { ensureSchema } from "./schema.js";
 import { buildPdf } from "./pdf.js";
 import * as F from "./fields.js";
 
-const BASE = "/it-landschaft";
-const COOKIE = "itl_session";
+const BASE = "/it-fragen";
+const COOKIE = "itf_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const PBKDF2_ITERATIONS = 100000;
 const MAX_FAILED_LOGINS = 5;
@@ -557,7 +557,7 @@ async function changeLink(request, env, bogen) {
 function pdfFilename(b) {
   const data = parseData(b);
   const firma = (data.firma || b.firma).replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "_") || "Firma";
-  return `IT-Landschaft_${firma}_${data.datum || new Date().toISOString().slice(0, 10)}.pdf`;
+  return `IT-Fragen_${firma}_${data.datum || new Date().toISOString().slice(0, 10)}.pdf`;
 }
 
 function pdfBytes(b) {
@@ -624,8 +624,8 @@ function defaultRecipients(env) {
 async function mailBogen(request, env, me, bogen) {
   const body = await readBody(request);
   const to = emailList(body.to, "Empfänger");
-  const subject = str(body.subject, "Betreff", { required: false, max: 200 }) || `Datenaufnahmebogen IT-Landschaft – ${bogen.firma}`;
-  const message = str(body.message, "Nachricht", { required: false, max: 5000 }) || "Anbei der Datenaufnahmebogen zur IT-Landschaft als PDF.";
+  const subject = str(body.subject, "Betreff", { required: false, max: 200 }) || `Datenaufnahmebogen IT-Fragen – ${bogen.firma}`;
+  const message = str(body.message, "Nachricht", { required: false, max: 5000 }) || "Anbei der Datenaufnahmebogen zur IT-Fragen als PDF.";
   await checkMailLimit(env, null);
   await sendMail(env, { bogen, to, subject, intro: message, replyTo: me.email || undefined, userId: me.id });
   return json({ ok: true, to });
@@ -658,14 +658,14 @@ async function submitBogen(request, env, bogen) {
       const firma = data.firma || b.firma;
       if (to.length) {
         await sendMail(env, {
-          bogen: b, to, subject: `Datenaufnahmebogen IT-Landschaft abgeschlossen – ${firma}`,
+          bogen: b, to, subject: `Datenaufnahmebogen IT-Fragen abgeschlossen – ${firma}`,
           intro: `Der Datenaufnahmebogen für ${firma} wurde über den Ausfüll-Link abgeschlossen.` + (copy.length ? ` Eine Kopie ging an ${copy[0]}.` : ""),
           replyTo: copy[0],
         });
       }
       if (copy.length) {
         await sendMail(env, {
-          bogen: b, to: copy, subject: `Ihre Angaben zur IT-Landschaft – ${firma}`,
+          bogen: b, to: copy, subject: `Ihre Angaben zur IT-Fragen – ${firma}`,
           intro: "Vielen Dank für Ihre Angaben. Anbei erhalten Sie eine Kopie des ausgefüllten Datenaufnahmebogens als PDF.",
           replyTo: defaultRecipients(env)[0],
         });

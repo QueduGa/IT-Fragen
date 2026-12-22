@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Datenaufnahmebogen IT-Landschaft</title>
+<title>Datenaufnahmebogen IT-Fragen</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#505860,#9aa3ab);--line:light-dark(#c3cad0,#30363c);--red:#e8251a;--ok:light-dark(#1d7a3e,#4cc27a);--field:light-dark(#f4f6f7,#16191c)}
 *{box-sizing:border-box;min-width:0}
@@ -84,7 +84,7 @@ dialog h2{font-size:22px}
 <!-- Anmeldung / Einrichtung -->
 <div id="vLogin" class="center" hidden>
   <form class="card" id="fLogin">
-    <h1 style="font-size:26px">IT-Landschaft</h1>
+    <h1 style="font-size:26px">IT-Fragen</h1>
     <p class="hint" id="loginHint" style="margin:0">Anmeldung für FK-Datenschutz</p>
     <div id="setupFields" hidden>
       <label for="sName">Name</label><input id="sName" autocomplete="name">
@@ -100,7 +100,7 @@ dialog h2{font-size:22px}
 <!-- Verwaltung -->
 <div id="vAdmin" hidden>
   <header class="top"><div class="wrap">
-    <h1>IT-Landschaft · Datenaufnahmebögen</h1>
+    <h1>IT-Fragen · Datenaufnahmebögen</h1>
     <nav><button type="button" data-tab="list">Bögen</button><button type="button" data-tab="users">Benutzer</button><button type="button" id="bLogout">Abmelden</button></nav>
   </div></header>
   <main><div class="wrap">
@@ -150,7 +150,7 @@ dialog h2{font-size:22px}
 <!-- Bogen (Verwaltung und Ausfüll-Link) -->
 <div id="vBogen" hidden>
   <div class="bhead"><div class="wrap">
-    <div class="row" style="justify-content:space-between"><h1>IT-Landschaft zur Firma</h1><button type="button" id="bBack" hidden style="background:transparent;color:#fff;border-color:#3a4148">← Alle Bögen</button></div>
+    <div class="row" style="justify-content:space-between"><h1>IT-Fragen zur Firma</h1><button type="button" id="bBack" hidden style="background:transparent;color:#fff;border-color:#3a4148">← Alle Bögen</button></div>
     <p id="bIntro">Bitte füllen Sie den Bogen aus. Ihre Angaben werden laufend gespeichert; Sie können jederzeit unterbrechen und über denselben Link weitermachen.</p>
     <div class="grid" id="headFields"></div>
   </div></div>
@@ -212,7 +212,7 @@ dialog h2{font-size:22px}
 <script>
 {
 const FORM = /*FIELDS*/null;
-const BASE = "/it-landschaft";
+const BASE = "/it-fragen";
 const $ = (i) => document.getElementById(i);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmt = (ms) => ms ? new Date(ms).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "–";
@@ -261,7 +261,7 @@ const B = { mode: null, key: null, bogen: null, base: null, dirty: false, saving
 const collect = () => Object.fromEntries(ALL.map((i) => [i, $(i).value]));
 const apply = (d) => { ALL.forEach((i) => ($(i).value = d?.[i] ?? "")); paint(); requestAnimationFrame(growAll); };
 const bStatus = (t) => ($("bStatus").textContent = t);
-const draftKey = () => "itl-draft-" + B.key;
+const draftKey = () => "itf-draft-" + B.key;
 
 function paint() {
   let done = 0;
@@ -373,8 +373,8 @@ $("bMail").onclick = async () => {
   $("mTitle").textContent = admin ? "Per E-Mail senden" : "Bogen abschließen und senden";
   $("mSend").textContent = admin ? "Senden" : "Abschließen & senden";
   if (admin) {
-    $("mSub").value = "Datenaufnahmebogen IT-Landschaft – " + ($("firma").value || B.bogen.firma);
-    $("mMsg").value ||= "Guten Tag,\n\nanbei der Datenaufnahmebogen zur IT-Landschaft als PDF.\n\nMit freundlichen Grüßen";
+    $("mSub").value = "Datenaufnahmebogen IT-Fragen – " + ($("firma").value || B.bogen.firma);
+    $("mMsg").value ||= "Guten Tag,\n\nanbei der Datenaufnahmebogen zur IT-Fragen als PDF.\n\nMit freundlichen Grüßen";
     $("mHint").textContent = mailInfo.mail ? "Die E-Mail geht mit dem PDF als Anhang direkt vom Server raus." : "Der E-Mail-Versand ist auf dem Server noch nicht eingerichtet.";
   } else {
     $("mHint").textContent = "Ihre Angaben werden gespeichert und an FK-Datenschutz übermittelt, das PDF geht als Anhang mit. Danach sind keine Änderungen mehr möglich.";
@@ -493,7 +493,7 @@ async function route() {
   show("vAdmin"); tab("list"); loadList();
 }
 async function boot() {
-  const t = location.pathname.match(/^\/it-landschaft\/b\/([0-9a-f]{64})\/?$/);
+  const t = location.pathname.match(/^\/it-fragen\/b\/([0-9a-f]{64})\/?$/);
   if (t) return openBogen("firma", t[1]);
   show("vLoading");
   try {

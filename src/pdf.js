@@ -61,7 +61,7 @@ const n = (v) => (Math.round(v * 100) / 100).toString();
 const PW = 595.28, PH = 841.89, M = 40, CW = PW - 2 * M, BOTTOM = 50;
 const GRAY = "0.76 0.79 0.82";
 
-export function buildPdf(data, { title = "IT-Landschaft zur Firma" } = {}) {
+export function buildPdf(data, { title = "IT-Fragen zur Firma" } = {}) {
   const pages = [];
   let ops = [];
   let y = 0;
